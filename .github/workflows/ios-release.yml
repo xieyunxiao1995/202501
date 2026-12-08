@@ -8,12 +8,11 @@ on:
 permissions:
   contents: write
 
-# 与 .xcodeproj 同级放置此目录和 ExportOptions.plist。
-# 留空时自动识别根目录中的 workspace/project 和唯一的 Scheme。
+# 固定使用仓库根目录下的 Xcode 工程和共享 Scheme。
 env:
   XCODE_VERSION: "27.0"
-  IOS_CONTAINER: "超凡墨旗阵.xcodeproj"
-  IOS_SCHEME: "超凡墨旗阵"
+  IOS_CONTAINER: "LittleBanners.xcodeproj"
+  IOS_SCHEME: "LittleBanners"
   IOS_CONFIGURATION: Release
 
 jobs:
