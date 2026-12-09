@@ -13,6 +13,7 @@ targets:
     sources: [Game]
     settings:
       base:
+        IPHONEOS_DEPLOYMENT_TARGET: '17.6'
         PRODUCT_BUNDLE_IDENTIFIER: com.littlebanners.tactics
         TARGETED_DEVICE_FAMILY: '1'
         ASSETCATALOG_COMPILER_APPICON_NAME: InkBannerAppIcon

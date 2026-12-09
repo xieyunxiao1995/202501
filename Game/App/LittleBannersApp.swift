@@ -68,21 +68,20 @@ struct LittleBannersApp: App {
                     ))
                 } else {
                     TabView {
-                        Tab("冒险", systemImage: "map.fill") {
-                            AdventureView(store: store, battle: $battle, replayPrologue: {
-                                withAnimation(.easeInOut(duration: 0.28)) { showPrologue = true }
-                            })
-                        }
-                        Tab("武将", systemImage: "person.2.fill") {
-                            NavigationStack { CodexView(store: store) }
-                        }
-                        Tab("坊市", systemImage: "storefront.fill") {
-                            NavigationStack { MarketView(store: store) }
-                        }
-                        Tab("功绩", systemImage: "trophy.fill") {
-                            NavigationStack { AchievementView(store: store) }
-                        }
-                        .badge(store.save.unclaimedAchievementCount + store.save.commissions.unclaimedCount)
+                        AdventureView(store: store, battle: $battle, replayPrologue: {
+                            withAnimation(.easeInOut(duration: 0.28)) { showPrologue = true }
+                        })
+                        .tabItem { Label("冒险", systemImage: "map.fill") }
+
+                        NavigationStack { CodexView(store: store) }
+                            .tabItem { Label("武将", systemImage: "person.2.fill") }
+
+                        NavigationStack { MarketView(store: store) }
+                            .tabItem { Label("坊市", systemImage: "storefront.fill") }
+
+                        NavigationStack { AchievementView(store: store) }
+                            .tabItem { Label("功绩", systemImage: "trophy.fill") }
+                            .badge(store.save.unclaimedAchievementCount + store.save.commissions.unclaimedCount)
                     }
                     .tint(Ink.vermilion)
                     .fullScreenCover(item: $battle) { session in

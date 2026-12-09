@@ -1,6 +1,6 @@
 # 三国小旗阵
 
-这是一个为竖屏 iPhone 开发的 SwiftUI 离线自走棋游戏，部署目标为 iOS 27.0。
+这是一个为竖屏 iPhone 开发的 SwiftUI 离线自走棋游戏，最低支持 iOS 17.6。
 
 ## 在 Xcode 打开
 

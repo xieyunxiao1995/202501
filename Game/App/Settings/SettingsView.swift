@@ -92,7 +92,7 @@ struct SettingsView: View {
                     Button("完成") { dismiss() }
                         .tint(Ink.gold)
                 }
-                .sharedBackgroundVisibility(.hidden)
+                .hideSharedBackgroundIfAvailable()
             }
             .navigationDestination(for: SettingsPage.self) { page in
                 switch page {

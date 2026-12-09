@@ -162,6 +162,17 @@ struct GameBackdrop: View {
 
 // MARK: - Shared HUD & Chrome Components
 
+extension ToolbarContent {
+    @ToolbarContentBuilder
+    func hideSharedBackgroundIfAvailable() -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
+    }
+}
+
 struct CoinPill: View {
     let value: Int
 
@@ -203,7 +214,7 @@ struct GameNavTitle: ToolbarContent {
                 .background { NineSliceBox(kind: .logBar) }
                 .accessibilityAddTraits(.isHeader)
         }
-        .sharedBackgroundVisibility(.hidden)
+        .hideSharedBackgroundIfAvailable()
     }
 }
 
@@ -215,7 +226,7 @@ struct WalletToolbar: ToolbarContent {
         ToolbarItem(placement: placement) {
             CoinPill(value: value)
         }
-        .sharedBackgroundVisibility(.hidden)
+        .hideSharedBackgroundIfAvailable()
     }
 }
 

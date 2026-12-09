@@ -68,7 +68,7 @@ struct AdventureView: View {
                 .accessibilityLabel("设置")
                 .accessibilityIdentifier("open-settings")
             }
-            .sharedBackgroundVisibility(.hidden)
+            .hideSharedBackgroundIfAvailable()
             WalletToolbar(value: store.save.coins)
         }
         .sheet(isPresented: $settings) { SettingsView(store: store) }

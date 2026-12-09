@@ -116,7 +116,7 @@ struct FeedbackView: View {
                     .accessibilityLabel("收起键盘")
                 }
             }
-            .sharedBackgroundVisibility(.hidden)
+            .hideSharedBackgroundIfAvailable()
         }
         .onAppear {
             guard !restored else { return }
