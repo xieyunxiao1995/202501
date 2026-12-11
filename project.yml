@@ -19,7 +19,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: InkBannerAppIcon
         CODE_SIGN_STYLE: Automatic
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: 超凡墨旗阵
+        INFOPLIST_KEY_CFBundleDisplayName: 超凡三国
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait

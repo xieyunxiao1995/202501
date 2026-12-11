@@ -313,17 +313,17 @@ struct ItemRow: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Text(item.name)
                         .font(.system(.headline, design: .serif, weight: .black))
-                        .foregroundStyle(locked ? Color(red: 0.14, green: 0.17, blue: 0.21) : (darkText ? Ink.inkDark : Ink.paper))
+                        .foregroundStyle(locked ? Ink.paper.opacity(0.70) : (darkText ? Ink.inkDark : Ink.paper))
                     Text(item.detail)
                         .font(.caption.weight(.medium))
-                        .foregroundStyle(locked ? Color(red: 0.22, green: 0.25, blue: 0.30) : (darkText ? Ink.inkSub : Ink.paper.opacity(0.84)))
+                        .foregroundStyle(locked ? Ink.muted.opacity(0.78) : (darkText ? Ink.inkSub : Ink.paper.opacity(0.84)))
                     Text(secondary)
                         .font(.caption2.bold())
-                        .foregroundStyle(locked ? Color(red: 0.24, green: 0.30, blue: 0.36) : (darkText ? Ink.green : Ink.gold))
+                        .foregroundStyle(locked ? Ink.muted.opacity(0.72) : (darkText ? Ink.green : Ink.gold))
                     if let availability {
                         Text(availability)
                             .font(.caption2.weight(.semibold))
-                            .foregroundStyle(Color(red: 0.24, green: 0.30, blue: 0.36))
+                            .foregroundStyle(Ink.gold.opacity(0.82))
                     }
                 }
                 .fixedSize(horizontal: false, vertical: true)

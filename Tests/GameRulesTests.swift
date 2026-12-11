@@ -85,16 +85,16 @@ final class GameRulesTests: XCTestCase {
         XCTAssertEqual(pending.report.usedSupply, .ward)
         XCTAssertTrue(try XCTUnwrap(recovered.settle(session)).success)
         let after = GameStore(url: url)
-        XCTAssertEqual(after.save.coins, 16)
+        XCTAssertEqual(after.save.coins, GameSave.startingCoins + 8)
         XCTAssertEqual(after.save.count(.ward), 1)
         XCTAssertNil(after.save.pending)
         XCTAssertEqual(after.campaign.step, 1)
         XCTAssertTrue(after.save.unlocked.contains(.guanyu))
         XCTAssertNotNil(after.settle(session))
-        XCTAssertEqual(after.save.coins, 16)
+        XCTAssertEqual(after.save.coins, GameSave.startingCoins + 8)
         after.claim(.victory)
         after.claim(.victory)
-        XCTAssertEqual(after.save.coins, 22)
+        XCTAssertEqual(after.save.coins, GameSave.startingCoins + 14)
     }
 
     func testSupplyThatDoesNotTriggerStaysInBag() throws {
@@ -112,6 +112,22 @@ final class GameRulesTests: XCTestCase {
         XCTAssertEqual(store.save.count(.cleanse), 1)
     }
 
+    func testThousandSummonTicketsAndGuaranteedSPlusTenPull() throws {
+        let url = temporarySave()
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let store = GameStore(url: url)
+        XCTAssertEqual(store.save.coins, 1000)
+        let pulls = store.performSummon(count: 10)
+        XCTAssertEqual(pulls.count, 10)
+        let expectedBonus = pulls.reduce(0) { $0 + $1.bonusCoins }
+        XCTAssertEqual(store.save.coins, 1000 - 10 + expectedBonus)
+        XCTAssertEqual(store.save.totalSummons, 10)
+        XCTAssertTrue(pulls.contains { $0.hero.rarity == .sp }, "Ten-pull must guarantee at least one S+ hero")
+        let reloaded = GameStore(url: url)
+        XCTAssertEqual(reloaded.save.coins, 1000 - 10 + expectedBonus)
+        XCTAssertEqual(reloaded.save.totalSummons, 10)
+    }
+
     func testFailureReturnsToSamePreparation() throws {
         let url = temporarySave()
         defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
@@ -120,7 +136,7 @@ final class GameRulesTests: XCTestCase {
         for unit in store.save.units where unit.hero != .liubei { store.bench(unit.id) }
         let session = try XCTUnwrap(store.begin(.ferry))
         XCTAssertFalse(try XCTUnwrap(store.settle(session)).success)
-        XCTAssertEqual(store.save.coins, 8)
+        XCTAssertEqual(store.save.coins, GameSave.startingCoins)
         XCTAssertEqual(store.campaign.chosen, .ferry)
         XCTAssertEqual(store.campaign.step, 0)
         XCTAssertTrue(store.canStartCampaignBattle)
@@ -278,7 +294,7 @@ final class GameRulesTests: XCTestCase {
         XCTAssertEqual(result.coins, 12)
         XCTAssertTrue(reopened.save.completedMandates.contains(.ferry))
         XCTAssertEqual(reopened.settle(session)?.mandateAward, 4)
-        XCTAssertEqual(reopened.save.coins, 20)
+        XCTAssertEqual(reopened.save.coins, GameSave.startingCoins + 12)
 
         reopened.startChapter(.river)
         reopened.select(.ferry)

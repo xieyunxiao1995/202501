@@ -55,7 +55,8 @@ struct Settlement: Codable {
 }
 
 struct GameSave: Codable {
-    var coins = 8
+    static let startingCoins = 1000
+    var coins = GameSave.startingCoins
     var unlocked: Set<HeroID> = [.liubei, .zhangfei, .xiahoudun, .sunshangxiang, .lusu, .diaochan]
     var units: [Unit] = []
     var lineup: [UUID?] = Array(repeating: nil, count: 6)
@@ -89,12 +90,15 @@ struct GameSave: Codable {
     var last: Settlement?
     var seenGuide = false
     var seenPrologue = false
+    var totalSummons = 0
+    var pityCounter = 0
 
     enum CodingKeys: String, CodingKey {
         case coins, unlocked, units, lineup, inventory, flag, claimed, equippedTitle
         case clears, riverBranches, passBranches, mountainBranches, forestBranches, plainsBranches, extraChapterBranches, completedMandates, flawlessClears, bestTurns
         case suppliesTriggered, shopPurchases, totalBattlesWon, commissions
         case victoriousFactions, upgraded, presets, expedition, pending, last, seenGuide, seenPrologue
+        case totalSummons, pityCounter
     }
 
     init() {
@@ -116,7 +120,7 @@ struct GameSave: Codable {
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
-        coins = try c.decodeIfPresent(Int.self, forKey: .coins) ?? 8
+        coins = try c.decodeIfPresent(Int.self, forKey: .coins) ?? GameSave.startingCoins
         unlocked = try c.decodeIfPresent(Set<HeroID>.self, forKey: .unlocked) ?? [.liubei, .zhangfei, .xiahoudun, .sunshangxiang, .lusu, .diaochan]
         units = try c.decodeIfPresent([Unit].self, forKey: .units) ?? []
         lineup = try c.decodeIfPresent([UUID?].self, forKey: .lineup) ?? Array(repeating: nil, count: 6)
@@ -150,6 +154,8 @@ struct GameSave: Codable {
         last = try c.decodeIfPresent(Settlement.self, forKey: .last)
         seenGuide = try c.decodeIfPresent(Bool.self, forKey: .seenGuide) ?? false
         seenPrologue = try c.decodeIfPresent(Bool.self, forKey: .seenPrologue) ?? false
+        totalSummons = try c.decodeIfPresent(Int.self, forKey: .totalSummons) ?? 0
+        pityCounter = try c.decodeIfPresent(Int.self, forKey: .pityCounter) ?? 0
     }
 
     var equipped: [Unit?] { lineup.map { id in units.first { $0.id == id } } }

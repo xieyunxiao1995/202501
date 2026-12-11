@@ -86,8 +86,10 @@ struct CodexView: View {
                             HeroDetailView(hero: hero, owned: owned)
                         } label: {
                             VStack(spacing: 4) {
-                                UnitTile(hero: hero)
-                                    .opacity(owned ? 1.0 : 0.72)
+                                SummonHeroCard(hero: hero, isNew: false, bonusCoins: 0, compact: true)
+                                    .aspectRatio(0.76, contentMode: .fit)
+                                    .saturation(owned ? 1.0 : 0.45)
+                                    .opacity(owned ? 1.0 : 0.80)
                                     .overlay(alignment: .topTrailing) {
                                         if !owned {
                                             Image(systemName: "lock.fill")
@@ -96,7 +98,7 @@ struct CodexView: View {
                                                 .frame(width: 24, height: 24)
                                                 .background(Ink.ground.opacity(0.92), in: Circle())
                                                 .overlay(Circle().stroke(Ink.gold.opacity(0.75), lineWidth: 1.2))
-                                                .padding(8)
+                                                .padding(7)
                                                 .accessibilityHidden(true)
                                         }
                                     }

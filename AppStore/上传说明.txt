@@ -1,20 +1,20 @@
-《超凡墨旗阵》iPhone 提审资料
+《超凡三国》iPhone 提审资料
 
 截图
 
-iPhone-1206x2622 是 iPhone 18 Pro 上的原尺寸截图，对应配备灵动岛的中型 iPhone 显示屏。
-iPhone-1320x2868 是 iPhone 18 Pro Max 上的原尺寸截图，对应配备灵动岛的大型 iPhone 显示屏。
-在 App Store Connect 的简体中文版本中，按显示屏分组选对应文件夹，依编号上传 RGB PNG。第一张是自动交锋。
+iPhone-1206x2622 是 iPhone 18 Pro 上的原尺寸截图，对应配备灵动岛的 6.3 英寸 iPhone 显示屏。
+iPhone-1320x2868 是 iPhone 18 Pro Max 上的原尺寸截图，对应配备灵动岛的 6.9 英寸 iPhone 显示屏。
+在 App Store Connect 的简体中文版本中，按显示屏分组选对应文件夹，依 01～09 编号顺序上传不透明 RGB PNG：
+01-启动闪屏.png / 02-王城征战.png / 03-千抽十连.png / 04-自动交锋.png / 05-暗金演武.png / 06-武将图鉴.png / 07-战前布阵.png / 08-全境演义.png / 09-军需坊市.png
 本构建的原生设备族为 iPhone，界面为竖屏。苹果可在 iPad 上提供 iPhone 兼容模式。
 
 安装图标
 
-AppIcon.png 是 1024 × 1024 的不透明 sRGB PNG。工程已启用 InkBannerAppIcon 图标资源集，上传有签名的构建时随 App 进入 App Store Connect。
-图标使用内置 ImageGen 生成。构图提示为三国卡通旗手、发髻与墨线轮廓、青甲红巾、配有米白云纹的朱红战旗，暖赭和墨褐背景。眼神和战旗集中在画面中部，方便在主屏幕小尺寸识别。方形满版，无文字、外框、圆角遮罩和水印。
+AppIcon.png 是 1024 × 1024 的不透明 sRGB PNG（已同步安装到 InkBannerAppIcon 与 AppIcon 资源集，上传签名构建时随 App 自动提交）。
 
 文案
 
-简体中文提审文案.txt 含名称、副标题、宣传文本、描述、关键词及审核备注。
+简体中文提审文案.txt 含名称（超凡三国）、副标题（千抽圣灵武将卡牌手游）、宣传文本、描述、关键词及审核备注。
 公开隐私政策草稿.txt 用于准备公开网页。发布前请填实际运营主体、生效日期和支持联系方式，并将有效的支持网址、隐私政策网址、审核联系人及版权信息填入 App Store Connect。
 
 Apple 官方规格

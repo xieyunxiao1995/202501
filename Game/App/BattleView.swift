@@ -241,101 +241,165 @@ struct BattleView: View {
         return (nil, Ink.gold)
     }
 
-    // MARK: - Battlefield Layout
+    // MARK: - Screenshot #3 Replication: 青山灵瀑 · 双阵竖版激战 (Left Allies vs Right Enemies)
+
+    private var actionOrderUnits: [Fighter] {
+        fighters.filter(\.alive).sorted { $0.hero.info.speed > $1.hero.info.speed }
+    }
 
     private var battlefield: some View {
-        ScrollView {
-            VStack(spacing: 8) {
-                // Live Duel Counter & Turn Header
-                HStack(alignment: .center, spacing: 8) {
-                    HStack(spacing: 5) {
-                        Image("ico_battle").resizable().scaledToFit().frame(width: 18, height: 18)
-                        Text("敌阵 \(enemyAlive)/\(enemyTotal)")
-                            .font(.system(.caption, design: .serif, weight: .black))
-                            .foregroundStyle(Color(red: 1.0, green: 0.62, blue: 0.56))
-                        Text("VS")
-                            .font(.system(.caption2, design: .rounded, weight: .black))
-                            .foregroundStyle(Ink.gold)
-                        Text("己方 \(allyAlive)/\(allyTotal)")
-                            .font(.system(.caption, design: .serif, weight: .black))
-                            .foregroundStyle(Ink.jadeBright)
+        VStack(spacing: 6) {
+            // 1. Top VS Header Bar (Matching Screenshot #3: Left Faction/Power vs Right Stage/Round)
+            VStack(spacing: 6) {
+                HStack(spacing: 8) {
+                    // Left Ally Faction & Power Pill
+                    HStack(spacing: 6) {
+                        Image(fighters.first(where: { !$0.enemy })?.hero.info.faction.crestAsset ?? "crest_shu")
+                            .resizable().scaledToFit().frame(width: 24, height: 24)
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text("超凡主公")
+                                .font(.system(size: 11, weight: .black, design: .serif))
+                                .foregroundStyle(Ink.paper)
+                            Text("我方 \(allyAlive)/\(allyTotal)")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(Ink.jadeBright)
+                        }
                     }
-                    .padding(.horizontal, 11)
-                    .padding(.vertical, 5)
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
                     .background { NineSliceBox(kind: .logBar) }
 
-                    Spacer()
+                    Spacer(minLength: 2)
 
+                    // Center Turn Counter
+                    Text("第 \(max(1, event?.turn ?? 1))/12 回合")
+                        .font(.system(size: 11, weight: .black, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(Ink.paper)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .background { NineSliceBox(kind: .tagVermilion) }
+
+                    Spacer(minLength: 2)
+
+                    // Right Enemy Stage & Count Pill
+                    HStack(spacing: 6) {
+                        VStack(alignment: .trailing, spacing: 1) {
+                            Text(scenario.name)
+                                .font(.system(size: 11, weight: .black, design: .serif))
+                                .foregroundStyle(Ink.gold)
+                                .lineLimit(1)
+                            Text("敌阵 \(enemyAlive)/\(enemyTotal)")
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(Color(red: 1.0, green: 0.62, blue: 0.56))
+                        }
+                        Image(fighters.first(where: { $0.enemy })?.hero.info.faction.crestAsset ?? "crest_wei")
+                            .resizable().scaledToFit().frame(width: 24, height: 24)
+                    }
+                    .padding(.horizontal, 9)
+                    .padding(.vertical, 4)
+                    .background { NineSliceBox(kind: .logBar) }
+                }
+
+                // Action-Order Speed Strip (Matching Screenshot #3 top mini-portrait bar)
+                ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 5) {
-                        Image(systemName: "flag.fill").font(.caption2)
-                        Text("第 \(max(1, event?.turn ?? 1)) 回合")
-                            .font(.system(.caption, design: .serif, weight: .black))
-                    }
-                    .foregroundStyle(Ink.paper)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 5)
-                    .background { NineSliceBox(kind: .tagVermilion) }
-                }
+                        Text("先手序")
+                            .font(.system(size: 9, weight: .black))
+                            .foregroundStyle(Ink.gold)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 3)
+                            .background { NineSliceBox(kind: .logBar) }
 
-                // Arena Battlefield with Real-Time Coordinate Space + VFX Overlay + Skill Cut-In
-                ZStack {
-                    VStack(spacing: 7) {
-                        FormationGrid(reversed: true, spacing: 6) { slot in
-                            cell(slot: slot, enemy: true)
-                        }
-
-                        // Center Divider
-                        HStack(spacing: 10) {
-                            Rectangle().fill(Ink.gold.opacity(0.45)).frame(height: 1.5)
-                            Image("ico_battle")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 22, height: 22)
-                                .shadow(color: Ink.gold.opacity(0.55), radius: 4)
-                            Rectangle().fill(Ink.gold.opacity(0.45)).frame(height: 1.5)
-                        }
-                        .frame(height: 30)
-                        .accessibilityHidden(true)
-
-                        FormationGrid(spacing: 6) { slot in
-                            cell(slot: slot, enemy: false)
+                        ForEach(actionOrderUnits) { u in
+                            let active = (lungeFighterId == u.id || event?.actor == u.id)
+                            Portrait(hero: u.hero)
+                                .frame(width: active ? 26 : 22, height: active ? 26 : 22)
+                                .clipShape(.rect(cornerRadius: 5))
+                                .overlay(
+                                    RoundedRectangle(cornerRadius: 5)
+                                        .stroke(active ? Ink.gold : (u.enemy ? Ink.vermilion : Ink.jadeBright), lineWidth: active ? 2 : 1.2)
+                                )
                         }
                     }
-                    .frame(maxWidth: 318)
-                    .frame(maxWidth: .infinity)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 6)
 
-                    // Native 60/120Hz Projectiles, Crescent Slashes, Shockwaves, Sparks & Floating Combat Numbers
-                    if let fx = activeFX {
-                        BattleFXCanvas(fx: fx, progress: paused ? 0.56 : fxProgress)
-                            .id(fx.id)
+            Spacer(minLength: 4)
+
+            // 2. Left 3x2 Ally Squad vs Right 3x2 Enemy Squad across Jade Waterfall Clearing (Screenshot #3!)
+            ZStack {
+                HStack(alignment: .center, spacing: 10) {
+                    // LEFT: Player Squad (Far-left back row [3,4,5], Inner-left front row [0,1,2])
+                    VStack(spacing: 10) {
+                        ForEach(0..<3, id: \.self) { row in
+                            HStack(spacing: 6) {
+                                battleSpot(slot: row + 3, enemy: false)
+                                battleSpot(slot: row, enemy: false)
+                            }
+                        }
                     }
 
-                    // Dramatic Ultimate Skill / Boss Threat Cut-In Banner
-                    if let title = cutInTitle {
-                        SkillCutInBanner(hero: cutInHero, title: title, subtitle: cutInQuote)
-                            .transition(.asymmetric(
-                                insertion: .move(edge: .leading).combined(with: .opacity),
-                                removal: .move(edge: .trailing).combined(with: .opacity)
-                            ))
-                            .zIndex(50)
+                    // Center misty waterfall clash lane
+                    VStack(spacing: 6) {
+                        Image("ico_battle")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 22, height: 22)
+                            .shadow(color: Ink.gold.opacity(0.8), radius: 6)
+                    }
+                    .frame(width: 22)
+                    .accessibilityHidden(true)
+
+                    // RIGHT: Enemy Squad (Inner-right front row [0,1,2], Far-right back row [3,4,5])
+                    VStack(spacing: 10) {
+                        ForEach(0..<3, id: \.self) { row in
+                            HStack(spacing: 6) {
+                                battleSpot(slot: row, enemy: true)
+                                battleSpot(slot: row + 3, enemy: true)
+                            }
+                        }
                     }
                 }
-                .coordinateSpace(name: "battle-arena")
-                .onPreferenceChange(SlotCenterPreferenceKey.self) { centers in
-                    slotCenters = centers
-                }
-                .modifier(ShakeEffect(shakes: arenaShakeCounter, amplitude: 5.0))
-                .animation(.easeOut(duration: 0.28), value: arenaShakeCounter)
+                .padding(.horizontal, 8)
 
-                // Equipped Flag & Live Carved-Wood Battle Log Ticker
+                // Native 60/120Hz Projectiles, Crescent Slashes, Shockwaves, Sparks & Floating Combat Numbers
+                if let fx = activeFX {
+                    BattleFXCanvas(fx: fx, progress: paused ? 0.56 : fxProgress)
+                        .id(fx.id)
+                }
+
+                // Dramatic Ultimate Skill / Boss Threat Cut-In Banner
+                if let title = cutInTitle {
+                    SkillCutInBanner(hero: cutInHero, title: title, subtitle: cutInQuote)
+                        .transition(.asymmetric(
+                            insertion: .move(edge: .leading).combined(with: .opacity),
+                            removal: .move(edge: .trailing).combined(with: .opacity)
+                        ))
+                        .zIndex(50)
+                }
+            }
+            .coordinateSpace(name: "battle-arena")
+            .onPreferenceChange(SlotCenterPreferenceKey.self) { centers in
+                slotCenters = centers
+            }
+            .modifier(ShakeEffect(shakes: arenaShakeCounter, amplitude: 5.0))
+            .animation(.easeOut(duration: 0.28), value: arenaShakeCounter)
+
+            Spacer(minLength: 4)
+
+            // 3. Live Battle Log Ticker + Bottom Ally Spirit Portrait Strip (Screenshot #3!)
+            VStack(spacing: 6) {
                 HStack(spacing: 9) {
                     Image("ico_scroll")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 22, height: 22)
+                        .frame(width: 20, height: 20)
                         .accessibilityHidden(true)
-                    Text(event?.text ?? "两军列阵完毕，战鼓齐鸣！")
-                        .font(.footnote.weight(.bold))
+                    Text(event?.text ?? "两军列阵青山灵瀑，战鼓齐鸣！")
+                        .font(.caption.weight(.bold))
                         .foregroundStyle(event?.key == true ? Ink.gold : Ink.paper)
                         .lineLimit(2)
                         .minimumScaleFactor(0.85)
@@ -344,23 +408,57 @@ struct BattleView: View {
                         Image("item-\(flag.rawValue)")
                             .resizable()
                             .scaledToFit()
-                            .frame(width: 22, height: 22)
+                            .frame(width: 20, height: 20)
                             .accessibilityLabel(flag.name)
                     }
                 }
-                .frame(maxWidth: .infinity, minHeight: 46, alignment: .leading)
-                .padding(.horizontal, 14)
-                .padding(.vertical, 7)
+                .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 5)
                 .background { NineSliceBox(kind: .logBar) }
                 .accessibilityIdentifier("battle-event")
+
+                // Bottom Ally Hero Energy Portrait Strip (Matching Screenshot #3 bottom portraits!)
+                HStack(spacing: 8) {
+                    ForEach(fighters.filter { !$0.enemy }) { ally in
+                        VStack(spacing: 2) {
+                            ZStack(alignment: .bottomTrailing) {
+                                Portrait(hero: ally.hero)
+                                    .frame(width: 36, height: 36)
+                                    .clipShape(.circle)
+                                    .saturation(ally.alive ? 1.0 : 0.0)
+                                    .opacity(ally.alive ? 1.0 : 0.45)
+                                    .overlay(
+                                        Circle().stroke(
+                                            ally.charge >= 3 ? Ink.gold : (ally.alive ? Ink.jadeBright : Color.gray),
+                                            lineWidth: ally.charge >= 3 ? 2.5 : 1.5
+                                        )
+                                    )
+                                Text("\(ally.charge)/3")
+                                    .font(.system(size: 8, weight: .black, design: .rounded))
+                                    .foregroundStyle(Ink.ground)
+                                    .padding(.horizontal, 3)
+                                    .background(ally.charge >= 3 ? Ink.gold : Ink.paper, in: Capsule())
+                                    .offset(x: 4, y: 2)
+                            }
+                            Text(ally.hero.info.name)
+                                .font(.system(size: 9, weight: .bold))
+                                .foregroundStyle(Ink.paper)
+                                .lineLimit(1)
+                        }
+                    }
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 10)
+                .padding(.vertical, 5)
+                .background { NineSliceBox(kind: .logBar) }
 
                 if frame >= session.report.events.count && result == nil {
                     Button("重试结算", action: finish).buttonStyle(PressedButton(accented: true))
                 }
             }
-            .padding(.horizontal, 16)
-            .padding(.top, 8)
-            .padding(.bottom, 12)
+            .padding(.horizontal, 12)
+            .padding(.bottom, 6)
         }
         .onAppear {
             if !reducedMotion && !isUITesting {
@@ -370,21 +468,10 @@ struct BattleView: View {
             }
         }
         .background {
-            if session.chapter == .river || session.chapter == .pass {
-                GameBackdrop(kind: .arena)
+            if session.chapter == .mountain || session.chapter == .hanzhong {
+                GameBackdrop(kind: .mountain)
             } else {
-                let isMountain = session.chapter == .mountain || session.chapter == .hanzhong
-                let bgName = isMountain ? "JianmenArena" : session.chapter.art
-                GeometryReader { proxy in
-                    Image(bgName)
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
-                        .overlay(isMountain ? Color.clear : Color.black.opacity(0.38))
-                }
-                .ignoresSafeArea()
-                .accessibilityHidden(true)
+                GameBackdrop(kind: .jadeArena)
             }
         }
         .navigationTitle(scenario.name)
@@ -401,6 +488,39 @@ struct BattleView: View {
             }
         }
         .safeAreaInset(edge: .bottom) { controls }
+    }
+
+    private func battleSpot(slot: Int, enemy: Bool) -> some View {
+        let unit = fighters.last { $0.slot == slot && $0.enemy == enemy }
+        let isActor = unit != nil && (lungeFighterId == unit?.id || event?.actor == unit?.id)
+        let isTarget = unit != nil && (impactTargetId == unit?.id || event?.target == unit?.id)
+        let haloColor: Color = enemy
+            ? (isActor ? Ink.gold : Color(red: 1.0, green: 0.36, blue: 0.20))
+            : (isActor ? Ink.gold : Color(red: 0.24, green: 0.88, blue: 1.0))
+
+        return ZStack(alignment: .bottom) {
+            // Ethereal Cyan / Crimson Ground Aura Ring (Matching Screenshot #3 glowing unit halos!)
+            if let u = unit, u.alive {
+                Ellipse()
+                    .fill(
+                        RadialGradient(
+                            colors: [haloColor.opacity(isActor ? 0.82 : 0.48), haloColor.opacity(0.14), .clear],
+                            center: .center, startRadius: 3, endRadius: 36
+                        )
+                    )
+                    .frame(width: 72, height: 22)
+                    .overlay(
+                        Ellipse().stroke(haloColor.opacity(0.75), lineWidth: isActor ? 2 : 1)
+                            .frame(width: 62, height: 16)
+                    )
+                    .offset(y: 4)
+                    .accessibilityHidden(true)
+            }
+
+            cell(slot: slot, enemy: enemy)
+                .frame(width: 74, height: 92)
+        }
+        .frame(width: 74, height: 96)
     }
 
     private func cell(slot: Int, enemy: Bool) -> some View {
@@ -455,9 +575,9 @@ struct BattleView: View {
             }
             .buttonStyle(PressedButton(accented: false, wood: true))
 
-            Button("\(speed)×", systemImage: "speedometer") {
+            Button("x\(speed)", systemImage: "speedometer") {
                 GameAudio.shared.play(.tap)
-                speed = speed == 4 ? 1 : speed * 2
+                speed = speed == 1 ? 2 : (speed == 2 ? 5 : 1)
             }
             .buttonStyle(PressedButton(accented: false))
             .accessibilityLabel("播放速度 \(speed) 倍")

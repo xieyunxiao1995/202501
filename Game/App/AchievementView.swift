@@ -194,7 +194,7 @@ struct AchievementView: View {
                 statPill(title: "图鉴", value: "\(store.save.unlocked.count)/\(HeroID.allCases.count)")
                 statPill(title: "战书", value: "\(store.save.completedMandates.count)")
             }
-            AdaptiveColumns(gap: 6) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4), spacing: 6) {
                 ForEach(ChapterID.allCases) { chapter in
                     statPill(title: chapter.name, value: "\(store.save.routesCleared(in: chapter).count)/2")
                 }

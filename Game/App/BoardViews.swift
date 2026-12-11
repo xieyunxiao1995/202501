@@ -148,12 +148,20 @@ struct UnitTile: View {
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
+                } else if compact {
+                    // Subtle spirit-pond standing pad during live battle so jade waterfall shines cleanly
+                    Ellipse()
+                        .fill(Color.white.opacity(0.10))
+                        .overlay(Ellipse().stroke(Color.white.opacity(0.24), lineWidth: 1))
+                        .frame(width: w * 0.72, height: h * 0.22)
+                        .position(x: w * 0.50, y: h * 0.86)
+                        .accessibilityHidden(true)
                 } else {
                     // 1:1 Extracted carved cedar-wood lotus chessboard tile
                     Image("ui_slot_empty")
                         .resizable()
                         .interpolation(.high)
-                        .opacity(compact ? 0.72 : 0.94)
+                        .opacity(0.94)
                         .accessibilityHidden(true)
                 }
             }

@@ -44,10 +44,59 @@ enum Role: String, CaseIterable, Codable {
     }
 }
 
+enum HeroRarity: String, Codable, CaseIterable {
+    case sp = "S+"
+    case a = "A"
+    case b = "B"
+
+    var stars: Int {
+        switch self {
+        case .sp: 5
+        case .a: 4
+        case .b: 3
+        }
+    }
+
+    var title: String {
+        switch self {
+        case .sp: "圣灵"
+        case .a: "名将"
+        case .b: "良将"
+        }
+    }
+
+    var frameAsset: String {
+        switch self {
+        case .sp: "frame_rarity_sp"
+        case .a: "frame_rarity_a"
+        case .b: "frame_rarity_b"
+        }
+    }
+
+    var duplicateCoins: Int {
+        switch self {
+        case .sp: 2
+        case .a: 1
+        case .b: 0
+        }
+    }
+}
+
 enum HeroID: String, Codable, CaseIterable, Identifiable {
     case liubei, guanyu, zhangfei, zhugeliang, caocao, xiahoudun, zhangliao, sunshangxiang, zhouyu, lusu, lvbu, diaochan
     case zhaoyun, zhanghe, luxun, huatuo
     var id: Self { self }
+
+    var rarity: HeroRarity {
+        switch self {
+        case .lvbu, .guanyu, .zhugeliang, .zhouyu, .zhaoyun, .caocao:
+            return .sp
+        case .zhangliao, .luxun, .huatuo, .diaochan, .zhanghe:
+            return .a
+        case .liubei, .zhangfei, .xiahoudun, .sunshangxiang, .lusu:
+            return .b
+        }
+    }
 }
 
 struct Hero {

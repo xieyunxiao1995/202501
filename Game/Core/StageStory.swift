@@ -358,9 +358,9 @@ enum CampaignStory {
                 episodeNumber: "第二十五回 · 终章", title: "秋风问道坛", setting: "五丈原顶 · 八阵主坛",
                 prologue: [
                     .init(id: 0, speaker: .zhugeliang, line: "从白马渡口一路行至五丈主坛，三十关风雨历历在目。今日一局，便是你兵法大成之试！"),
-                    .init(id: 1, speaker: .liubei, line: "五方征途终汇于此——主公，请挥动手中战旗，扬名超凡墨旗阵！")
+                    .init(id: 1, speaker: .liubei, line: "五方征途终汇于此——主公，请挥动手中战旗，扬名超凡三国！")
                 ],
-                epilogue: .init(id: 99, speaker: .zhugeliang, line: "羽扇轻收，大局已定！五丈秋风已平，主公之名已镌刻于超凡墨旗阵战功簿上！")
+                epilogue: .init(id: 99, speaker: .zhugeliang, line: "羽扇轻收，大局已定！五丈秋风已平，主公之名已镌刻于超凡三国战功簿上！")
             )
 
         // MARK: 5 Fixed-Lineup Hero Drills

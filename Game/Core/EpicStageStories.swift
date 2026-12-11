@@ -390,7 +390,7 @@ enum EpicStageStories {
                 episodeNumber: roundLabel, title: "小旗定天下", setting: "洛阳正殿 · 十二卷终局",
                 prologue: [
                     .init(id: 0, speaker: .caocao, line: "从白马渡口一路杀到洛阳正殿，八十关风云尽汇聚于今日一局！请布阵吧！"),
-                    .init(id: 1, speaker: .liubei, line: "群英同心、战旗所指，今日便以超凡墨旗阵定鼎天下！")
+                    .init(id: 1, speaker: .liubei, line: "群英同心、战旗所指，今日便以超凡三国定鼎天下！")
                 ],
                 epilogue: .init(id: 99, speaker: .zhugeliang, line: "十二卷演义、八十关征途圆满功成！天下小旗归心，阁下堪称当世无双大都督！")
             )

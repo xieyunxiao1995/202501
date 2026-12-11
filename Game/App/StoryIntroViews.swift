@@ -30,34 +30,44 @@ struct SplashView: View {
             .ignoresSafeArea()
 
             VStack(spacing: 16) {
-                Spacer()
-
-                // Emblem + Calligraphy Title Plaque
-                VStack(spacing: 10) {
+                // Top-Center Emblem + Calligraphy Title + Prominent 千抽 Subtitle (cleanly above clashing 3D chibi heroes)
+                VStack(spacing: 8) {
                     Image("emblem_victory")
                         .resizable()
                         .scaledToFit()
-                        .frame(width: 86, height: 86)
-                        .shadow(color: Ink.gold.opacity(0.55), radius: 14, y: 4)
+                        .frame(width: 68, height: 68)
+                        .shadow(color: Ink.gold.opacity(0.65), radius: 14, y: 4)
                         .scaleEffect(appeared ? 1.0 : 0.78)
                         .opacity(appeared ? 1.0 : 0.0)
 
-                    Text("超凡墨旗阵")
+                    Text("超凡三国")
                         .font(.system(size: 42, weight: .black, design: .serif))
-                        .foregroundStyle(Ink.paper)
-                        .shadow(color: Color(red: 0.35, green: 0.12, blue: 0.04), radius: 4, y: 3)
-                        .shadow(color: .black.opacity(0.7), radius: 8, y: 4)
+                        .foregroundStyle(
+                            LinearGradient(colors: [Color(red: 1.0, green: 0.96, blue: 0.80), Ink.gold, Color(red: 0.96, green: 0.62, blue: 0.20)],
+                                           startPoint: .top, endPoint: .bottom)
+                        )
+                        .shadow(color: Color(red: 0.45, green: 0.08, blue: 0.02), radius: 4, y: 3)
+                        .shadow(color: .black.opacity(0.85), radius: 10, y: 4)
                         .accessibilityIdentifier("splash-title")
 
-                    Text("十二卷演义 · 八十关征途 · 运筹破阵")
-                        .font(.system(.subheadline, design: .serif, weight: .bold))
-                        .foregroundStyle(Ink.gold)
+                    Text("千抽圣灵武将卡牌手游")
+                        .font(.system(.headline, design: .serif, weight: .black))
+                        .foregroundStyle(Ink.paper)
                         .padding(.horizontal, 18)
                         .padding(.vertical, 6)
+                        .background { NineSliceBox(kind: .tagVermilion) }
+                        .shadow(color: .black.opacity(0.6), radius: 6, y: 2)
+
+                    Text("开局送 1000 铜钱畅享千抽 · 十二卷八十关 · 十连必出 S+")
+                        .font(.caption.bold())
+                        .foregroundStyle(Ink.gold)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 5)
                         .background { NineSliceBox(kind: .logBar) }
                 }
+                .padding(.top, 36)
                 .opacity(appeared ? 1.0 : 0.0)
-                .offset(y: appeared ? 0 : 18)
+                .offset(y: appeared ? 0 : -14)
 
                 Spacer()
 
@@ -69,13 +79,13 @@ struct SplashView: View {
                     Button {
                         finishOnce()
                     } label: {
-                        Text(progress >= 0.98 || !autoAdvance ? "启程入阵" : "正在点齐三军与八十关图卷…")
-                            .frame(minWidth: 220)
+                        Text(progress >= 0.98 || !autoAdvance ? "启程领千抽 · 立即入阵" : "正在召唤圣灵武将与千抽点将台…")
+                            .frame(minWidth: 230)
                     }
                     .buttonStyle(PressedButton(accented: true))
                     .accessibilityIdentifier("splash-enter")
                 }
-                .padding(.bottom, 42)
+                .padding(.bottom, 38)
             }
             .padding(.horizontal, 24)
         }

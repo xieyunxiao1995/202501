@@ -21,7 +21,7 @@ struct FeedbackView: View {
 
     private var trimmed: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
     private var shareText: String {
-        "《超凡墨旗阵》反馈\n\(GameRelease().label)\n\(topic.rawValue)\n\n\(trimmed)"
+        "《超凡三国》反馈\n\(GameRelease().label)\n\(topic.rawValue)\n\n\(trimmed)"
     }
 
     var body: some View {
@@ -80,7 +80,7 @@ struct FeedbackView: View {
                 .buttonStyle(PressedButton(accented: false))
                 .disabled(trimmed.isEmpty)
             }
-            ShareLink(item: shareText, subject: Text("《超凡墨旗阵》反馈")) {
+            ShareLink(item: shareText, subject: Text("《超凡三国》反馈")) {
                 Label("分享反馈", systemImage: "square.and.arrow.up")
                     .frame(maxWidth: .infinity)
             }

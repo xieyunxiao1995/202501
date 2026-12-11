@@ -1,43 +1,36 @@
 import SwiftUI
 import UIKit
 
-// MARK: - L4 Cartoon Three Kingdoms Design Tokens
+// MARK: - L4 Unified Dark Crimson-Bronze Obsidian & Imperial Gold Design Tokens
 
 enum Ink {
-    // Deep warm wood & parchment palette (high contrast, warm adventure tone)
-    static let ground = Color(red: 0.19, green: 0.12, blue: 0.08)          // Carved chestnut dark wood
-    static let panel = Color(red: 0.96, green: 0.91, blue: 0.80)           // Sunlit silk parchment
-    static let inkDark = Color(red: 0.20, green: 0.11, blue: 0.06)         // Deep warm brush ink (for light parchment)
-    static let inkSub = Color(red: 0.43, green: 0.28, blue: 0.16)          // Warm chestnut bronze secondary text
-    static let gold = Color(red: 0.98, green: 0.80, blue: 0.36)            // Antique imperial gold (on dark wood)
-    static let goldDeep = Color(red: 0.68, green: 0.42, blue: 0.07)        // Burnished gold (high contrast on parchment)
-    static let paper = Color(red: 1.00, green: 0.96, blue: 0.88)           // Warm ivory cream (on dark surfaces)
-    static let muted = Color(red: 0.85, green: 0.77, blue: 0.65)           // Soft warm sand (on dark surfaces)
-    static let vermilion = Color(red: 0.77, green: 0.22, blue: 0.15)       // Vermilion lacquer red
-    static let green = Color(red: 0.13, green: 0.41, blue: 0.30)           // Celadon jade green (readable on parchment)
-    static let jadeBright = Color(red: 0.44, green: 0.87, blue: 0.70)      // Bright jade (on dark surfaces)
-    static let shieldBlue = Color(red: 0.36, green: 0.75, blue: 0.96)      // Shield aura sky
-    static let line = Color(red: 0.48, green: 0.34, blue: 0.20).opacity(0.26)
+    // Deep carved obsidian-bronze & burnished imperial gold palette (unified with Promo UI)
+    static let ground = Color(red: 0.12, green: 0.08, blue: 0.06)            // Deep obsidian mahogany
+    static let panel = Color(red: 0.16, green: 0.11, blue: 0.09)             // Dark carved bronze inner panel
+    static let inkDark = Color(red: 0.99, green: 0.95, blue: 0.86)           // Radiant ivory primary text (high contrast on dark cards)
+    static let inkSub = Color(red: 0.83, green: 0.75, blue: 0.63)            // Warm champagne sand secondary text
+    static let gold = Color(red: 0.99, green: 0.82, blue: 0.36)              // Imperial burnished gold
+    static let goldDeep = Color(red: 0.96, green: 0.72, blue: 0.24)          // Warm amber gold accent
+    static let paper = Color(red: 1.00, green: 0.97, blue: 0.90)             // Bright ivory cream
+    static let muted = Color(red: 0.80, green: 0.72, blue: 0.60)             // Soft sand caption
+    static let vermilion = Color(red: 1.00, green: 0.45, blue: 0.32)         // Luminous crimson-coral accent (pops on dark cards)
+    static let green = Color(red: 0.44, green: 0.88, blue: 0.70)             // Luminous celadon jade (pops on dark cards)
+    static let jadeBright = Color(red: 0.46, green: 0.92, blue: 0.74)        // Bright spirit jade
+    static let shieldBlue = Color(red: 0.42, green: 0.80, blue: 1.00)        // Spirit shield cyan
+    static let line = Color(red: 0.90, green: 0.72, blue: 0.34).opacity(0.28)
 }
 
 extension Faction {
     var color: Color {
         switch self {
-        case .shu: Color(red: 0.15, green: 0.52, blue: 0.38)
-        case .wei: Color(red: 0.20, green: 0.36, blue: 0.68)
-        case .wu: Color(red: 0.78, green: 0.24, blue: 0.16)
-        case .qun: Color(red: 0.68, green: 0.44, blue: 0.08)
+        case .shu: Color(red: 0.46, green: 0.90, blue: 0.72)
+        case .wei: Color(red: 0.56, green: 0.76, blue: 1.00)
+        case .wu: Color(red: 1.00, green: 0.54, blue: 0.40)
+        case .qun: Color(red: 1.00, green: 0.82, blue: 0.38)
         }
     }
 
-    var brightColor: Color {
-        switch self {
-        case .shu: Color(red: 0.46, green: 0.88, blue: 0.72)
-        case .wei: Color(red: 0.66, green: 0.78, blue: 1.00)
-        case .wu: Color(red: 1.00, green: 0.62, blue: 0.50)
-        case .qun: Color(red: 1.00, green: 0.82, blue: 0.42)
-        }
-    }
+    var brightColor: Color { color }
 }
 
 extension Item {
@@ -73,11 +66,11 @@ enum NineSliceKind {
 
     var imageName: String {
         switch self {
-        case .cardParchment: "ui_card_parchment"
-        case .cardActive: "ui_card_active"
-        case .cardLocked: "ui_card_locked"
+        case .cardParchment: "ui_card_boss"
+        case .cardActive: "ui_card_boss"
+        case .cardLocked: "ui_log_bar"
         case .cardBoss: "ui_card_boss"
-        case .modalScroll: "ui_modal_scroll"
+        case .modalScroll: "ui_card_boss"
         case .logBar: "ui_log_bar"
         case .ribbonHeader: "ui_ribbon_header"
         case .btnPrimary: "ui_btn_primary"
@@ -95,11 +88,11 @@ enum NineSliceKind {
     // Exact measured 9-slice margins scaled for @3x assets
     var capInsets: EdgeInsets {
         switch self {
-        case .cardParchment: EdgeInsets(top: 10, leading: 16, bottom: 11, trailing: 16)
-        case .cardActive:    EdgeInsets(top: 12, leading: 18, bottom: 12, trailing: 18)
-        case .cardLocked:    EdgeInsets(top: 11, leading: 16, bottom: 11, trailing: 16)
+        case .cardParchment: EdgeInsets(top: 14, leading: 30, bottom: 14, trailing: 30)
+        case .cardActive:    EdgeInsets(top: 14, leading: 30, bottom: 14, trailing: 30)
+        case .cardLocked:    EdgeInsets(top: 7, leading: 18, bottom: 7, trailing: 18)
         case .cardBoss:      EdgeInsets(top: 14, leading: 30, bottom: 14, trailing: 30)
-        case .modalScroll:   EdgeInsets(top: 26, leading: 24, bottom: 22, trailing: 24)
+        case .modalScroll:   EdgeInsets(top: 14, leading: 30, bottom: 14, trailing: 30)
         case .logBar:        EdgeInsets(top: 7, leading: 18, bottom: 7, trailing: 18)
         case .ribbonHeader:  EdgeInsets(top: 14, leading: 68, bottom: 10, trailing: 68)
         case .btnPrimary:    EdgeInsets(top: 12, leading: 18, bottom: 12, trailing: 18)
@@ -129,14 +122,18 @@ struct NineSliceBox: View {
 // MARK: - L0 Clean Scene Backdrops
 
 enum GameBackdropKind {
-    case map, hall, arena, mountain
+    case map, hall, arena, mountain, royalCity, jadeArena, arenaHall, summonAltar
 
     var imageName: String {
         switch self {
-        case .map: "bg_adventure_map"
-        case .hall: "bg_parchment_hall"
-        case .arena: "bg_battle_arena"
+        case .map: "bg_summon_altar"
+        case .hall: "bg_arena_hall"
+        case .arena: "bg_jade_arena"
         case .mountain: "JianmenArena"
+        case .royalCity: "bg_royal_city_map"
+        case .jadeArena: "bg_jade_arena"
+        case .arenaHall: "bg_arena_hall"
+        case .summonAltar: "bg_summon_altar"
         }
     }
 }
@@ -382,14 +379,14 @@ struct SectionTitle: View {
                 }
                 Text(title)
                     .font(.system(.title3, design: .serif, weight: .black))
-                    .foregroundStyle(onDark ? Ink.paper : Ink.inkDark)
-                    .shadow(color: onDark ? .black.opacity(0.55) : .clear, radius: 1, y: 1)
+                    .foregroundStyle(Ink.gold)
+                    .shadow(color: .black.opacity(0.65), radius: 2, y: 1)
                     .accessibilityAddTraits(.isHeader)
             }
             if let detail {
                 Text(detail)
                     .font(.footnote.weight(.medium))
-                    .foregroundStyle(onDark ? Ink.muted : Ink.inkSub)
+                    .foregroundStyle(Ink.inkSub)
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -461,6 +458,7 @@ extension View {
         frame(maxWidth: .infinity, maxHeight: .infinity)
             .background { GameBackdrop(kind: backdrop) }
             .foregroundStyle(Ink.inkDark)
+            .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
     func scenePadding() -> some View {
@@ -481,8 +479,8 @@ enum GameChromeAppearance {
         if let woodImg = UIImage(named: "ui_top_bar") {
             nav.backgroundImage = woodImg.resizableImage(withCapInsets: UIEdgeInsets(top: 2, left: 16, bottom: 6, right: 16), resizingMode: .stretch)
         }
-        nav.shadowColor = UIColor(red: 0.88, green: 0.68, blue: 0.30, alpha: 0.45)
-        let titleColor = UIColor(red: 0.20, green: 0.11, blue: 0.06, alpha: 1.0)
+        nav.shadowColor = UIColor(red: 0.94, green: 0.74, blue: 0.30, alpha: 0.5)
+        let titleColor = UIColor(red: 0.99, green: 0.92, blue: 0.72, alpha: 1.0)
         nav.titleTextAttributes = [
             .foregroundColor: titleColor,
             .font: UIFont(descriptor: UIFontDescriptor.preferredFontDescriptor(withTextStyle: .headline).withDesign(.serif) ?? UIFontDescriptor.preferredFontDescriptor(withTextStyle: .headline), size: 19)
@@ -494,12 +492,13 @@ enum GameChromeAppearance {
         UINavigationBar.appearance().standardAppearance = nav
         UINavigationBar.appearance().scrollEdgeAppearance = nav
         UINavigationBar.appearance().compactAppearance = nav
-        UINavigationBar.appearance().tintColor = UIColor(red: 0.77, green: 0.22, blue: 0.15, alpha: 1.0)
+        UINavigationBar.appearance().tintColor = UIColor(red: 0.99, green: 0.82, blue: 0.36, alpha: 1.0)
 
         let tab = UITabBarAppearance()
-        tab.configureWithDefaultBackground()
-        let normalColor = UIColor(red: 0.28, green: 0.17, blue: 0.10, alpha: 0.88)
-        let activeColor = UIColor(red: 0.77, green: 0.22, blue: 0.15, alpha: 1.0)
+        tab.configureWithOpaqueBackground()
+        tab.backgroundColor = UIColor(red: 0.13, green: 0.08, blue: 0.06, alpha: 0.96)
+        let normalColor = UIColor(red: 0.76, green: 0.68, blue: 0.56, alpha: 0.92)
+        let activeColor = UIColor(red: 0.99, green: 0.80, blue: 0.34, alpha: 1.0)
         for item in [tab.stackedLayoutAppearance, tab.inlineLayoutAppearance, tab.compactInlineLayoutAppearance] {
             item.normal.iconColor = normalColor
             item.normal.titleTextAttributes = [.foregroundColor: normalColor]

@@ -27,8 +27,8 @@ struct HubLinkLabel: View {
                 .foregroundStyle(Ink.inkSub)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.horizontal, 13)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 14)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .gameCard(highlighted ? .cardActive : .cardParchment)
         .accessibilityElement(children: .combine)

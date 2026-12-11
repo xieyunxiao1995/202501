@@ -23,7 +23,7 @@ final class PlayerFlowTests: XCTestCase {
         XCTAssertTrue(app.buttons["fireboats"].waitForExistence(timeout: 5))
         app.tabBars.buttons["坊市"].tap()
         XCTAssertTrue(app.buttons["buy-ward"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.descendants(matching: .any).matching(identifier: "coin-balance").firstMatch.label, "铜钱 16")
+        XCTAssertTrue(["铜钱 1,008", "铜钱 1008"].contains(app.descendants(matching: .any).matching(identifier: "coin-balance").firstMatch.label))
         let bag = app.buttons["open-bag"]
         let workshop = app.buttons["open-workshop"]
         XCTAssertEqual(bag.frame.minY, workshop.frame.minY, accuracy: 1)
@@ -195,7 +195,7 @@ final class PlayerFlowTests: XCTestCase {
         screenshot("18-设置")
 
         for (id, header, name) in [
-            ("about", "超凡墨旗阵", "19-关于我们"),
+            ("about", "超凡三国", "19-关于我们"),
             ("terms", "使用本游戏", "20-用户协议"),
             ("privacy", "本机保存的数据", "21-隐私协议"),
             ("help", "如何开始冒险", "22-使用帮助")
@@ -279,6 +279,24 @@ final class PlayerFlowTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["十二卷演义 · 全境八十关"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["第1回合"].waitForExistence(timeout: 3))
         screenshot("26-全境图卷")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // 4. Open 演武场 (Screenshot #4 replication)
+        let arenaBtn = app.buttons["open-arena"]
+        XCTAssertTrue(arenaBtn.waitForExistence(timeout: 5))
+        arenaBtn.tap()
+        XCTAssertTrue(app.staticTexts["演武场"].firstMatch.waitForExistence(timeout: 5))
+        screenshot("27-演武场")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+
+        // 5. Open 千抽点将台 & Execute 10-Pull (Screenshot #5 replication)
+        app.tabBars.buttons["千抽"].tap()
+        let tenBtn = app.buttons["summon-ten"]
+        XCTAssertTrue(tenBtn.waitForExistence(timeout: 5))
+        screenshot("28-千抽点将台")
+        tenBtn.tap()
+        XCTAssertTrue(app.buttons["summon-ten-again"].waitForExistence(timeout: 5))
+        screenshot("29-千抽十连结果")
     }
 
     private func screenshot(_ name: String) {

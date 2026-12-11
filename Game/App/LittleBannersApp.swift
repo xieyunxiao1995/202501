@@ -73,6 +73,9 @@ struct LittleBannersApp: App {
                         })
                         .tabItem { Label("冒险", systemImage: "map.fill") }
 
+                        NavigationStack { SummonView(store: store) }
+                            .tabItem { Label("千抽", systemImage: "sparkles") }
+
                         NavigationStack { CodexView(store: store) }
                             .tabItem { Label("武将", systemImage: "person.2.fill") }
 
@@ -83,7 +86,7 @@ struct LittleBannersApp: App {
                             .tabItem { Label("功绩", systemImage: "trophy.fill") }
                             .badge(store.save.unclaimedAchievementCount + store.save.commissions.unclaimedCount)
                     }
-                    .tint(Ink.vermilion)
+                    .tint(Ink.gold)
                     .fullScreenCover(item: $battle) { session in
                         BattleView(store: store, session: session)
                     }

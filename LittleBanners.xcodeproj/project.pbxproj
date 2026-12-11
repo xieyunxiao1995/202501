@@ -12,6 +12,7 @@
 		104766F436F7D13B46CAB046 /* BoardViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 057BEC6D11A02E0C725AC5E5 /* BoardViews.swift */; };
 		136728659AC50BFDCAC295A8 /* GameAudio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 381405F2B8F2B61E959AD0F0 /* GameAudio.swift */; };
 		1EE9FA1C1DCC2F8E46BEF288 /* PreparationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C45DAE07F3BF15589BC04704 /* PreparationView.swift */; };
+		26B3F50C042A04E6AB4166AB /* SummonView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40E57AE20AFC8DC25550D106 /* SummonView.swift */; };
 		2C5C52F7D0E3C1CD41D84DD2 /* PresetsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78B8396FE9D226E44D17E49E /* PresetsView.swift */; };
 		2D8BBF38923DBE8CB42B3D15 /* LittleBannersApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A026A1AD35E1D819314018 /* LittleBannersApp.swift */; };
 		303640EC318FA41B42C5317F /* HubLinkLabel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18ED727167387E23B7F897F5 /* HubLinkLabel.swift */; };
@@ -82,6 +83,7 @@
 		381405F2B8F2B61E959AD0F0 /* GameAudio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameAudio.swift; sourceTree = "<group>"; };
 		3B52891FB97FF883ED09C727 /* WorkshopView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkshopView.swift; sourceTree = "<group>"; };
 		3D180F45782EFFF891764E58 /* BattleFX.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BattleFX.swift; sourceTree = "<group>"; };
+		40E57AE20AFC8DC25550D106 /* SummonView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SummonView.swift; sourceTree = "<group>"; };
 		4D8FED93D86C33C0FCFE47B9 /* FeedbackView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedbackView.swift; sourceTree = "<group>"; };
 		53392CEAE603575E7FE8B8F7 /* Battle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Battle.swift; sourceTree = "<group>"; };
 		57C7B9AC92C626999287050E /* CodexView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodexView.swift; sourceTree = "<group>"; };
@@ -202,6 +204,7 @@
 				C45DAE07F3BF15589BC04704 /* PreparationView.swift */,
 				78B8396FE9D226E44D17E49E /* PresetsView.swift */,
 				6F1EC84D9C65FB153F594F84 /* StoryIntroViews.swift */,
+				40E57AE20AFC8DC25550D106 /* SummonView.swift */,
 				3B52891FB97FF883ED09C727 /* WorkshopView.swift */,
 				F59FCE63E436EED196CFFD39 /* Settings */,
 			);
@@ -295,6 +298,9 @@
 					CC070F0FE7CDDFBBA8B02818 = {
 						TestTargetID = EBDD227519E05115C3DF026C;
 					};
+					EBDD227519E05115C3DF026C = {
+						ProvisioningStyle = Automatic;
+					};
 				};
 			};
 			buildConfigurationList = F86557BC634ACDBC85E02F09 /* Build configuration list for PBXProject "LittleBanners" */;
@@ -368,6 +374,7 @@
 				3407A835BEEA06A99F887593 /* SettingsView.swift in Sources */,
 				3A7BC4B0EB898F45F56E2938 /* StageStory.swift in Sources */,
 				6FCD68421C20DBD098FA0165 /* StoryIntroViews.swift in Sources */,
+				26B3F50C042A04E6AB4166AB /* SummonView.swift in Sources */,
 				D590D774488F9B3BEF476D6A /* UserAgreementView.swift in Sources */,
 				5DBE58471670850689C3FDFC /* WorkshopRecipe.swift in Sources */,
 				3F4EA140D546FFC8F36FD408 /* WorkshopView.swift in Sources */,
@@ -593,14 +600,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = InkBannerAppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1.13;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = L65FF8MPC8;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "超凡墨旗阵";
+				INFOPLIST_KEY_CFBundleDisplayName = "超凡三国";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -609,15 +613,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.13;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.littlebanners.tactics;
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = L65FF8MPC8.com.littlebanners.tactics;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
@@ -626,14 +624,11 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = InkBannerAppIcon;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Distribution";
-				CODE_SIGN_STYLE = Manual;
-				CURRENT_PROJECT_VERSION = 1.13;
-				DEVELOPMENT_TEAM = "";
-				"DEVELOPMENT_TEAM[sdk=iphoneos*]" = L65FF8MPC8;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "超凡墨旗阵";
+				INFOPLIST_KEY_CFBundleDisplayName = "超凡三国";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -642,15 +637,9 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.13;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.littlebanners.tactics;
-				PROVISIONING_PROFILE_SPECIFIER = "";
-				"PROVISIONING_PROFILE_SPECIFIER[sdk=iphoneos*]" = L65FF8MPC8.com.littlebanners.tactics;
 				SDKROOT = iphoneos;
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
-				SUPPORTS_MACCATALYST = NO;
-				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
-				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;

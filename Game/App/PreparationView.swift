@@ -628,67 +628,259 @@ struct PreparationView: View {
     }
 }
 
+// MARK: - Screenshot #4 Replication: 暗金演武场大厅 (Hero Showcase + 2-Column Mode Grid)
+
 struct DrillListView: View {
     let store: GameStore
     @Binding var battle: BattleSession?
 
-    var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 14) {
-                RibbonBannerTitle(title: "固定阵容演武")
-                Text("复用主线棋盘与战斗引擎，检验护后排、限回合集火与东风灼烧配合三项实战兵法。首通可获铜钱奖励。")
-                    .font(.footnote.weight(.medium))
-                    .foregroundStyle(Ink.inkDark)
-                    .padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .gameCard(.cardParchment)
+    private struct ArenaModeMeta {
+        let stage: StageID
+        let tag: String
+        let modeTitle: String
+        let bannerAsset: String
+    }
 
-                ForEach(CampaignBook.drills.map(CampaignBook.encounter)) { encounter in
-                    let cleared = store.save.clears.contains(encounter.id)
-                    NavigationLink {
-                        PreparationView(store: store, stage: encounter.id, present: { battle = $0 })
-                    } label: {
-                        HStack(spacing: 12) {
-                            Image(cleared ? "emblem_victory" : "ico_formation")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 46, height: 46)
-                                .accessibilityHidden(true)
-                            VStack(alignment: .leading, spacing: 4) {
-                                HStack(spacing: 6) {
-                                    Text(encounter.name)
-                                        .font(.system(.headline, design: .serif, weight: .black))
-                                        .foregroundStyle(Ink.inkDark)
-                                    Text(cleared ? "已通过" : "首通 +\(encounter.reward) 铜钱")
-                                        .font(.caption2.bold())
-                                        .foregroundStyle(Ink.paper)
-                                        .padding(.horizontal, 8)
-                                        .padding(.vertical, 2)
-                                        .background { NineSliceBox(kind: cleared ? .btnSecondary : .tagVermilion) }
-                                }
-                                Text(encounter.objective.text)
-                                    .font(.caption.weight(.medium))
-                                    .foregroundStyle(Ink.inkSub)
+    private var featuredDrill: Encounter {
+        CampaignBook.encounter(.guardDrill)
+    }
+
+    private var gridModes: [ArenaModeMeta] {
+        [
+            .init(stage: .timeDrill, tag: "速破", modeTitle: "龙争虎斗", bannerAsset: "arena_banner_1"),
+            .init(stage: .comboDrill, tag: "奥义", modeTitle: "九州争锋", bannerAsset: "arena_banner_2"),
+            .init(stage: .antidoteDrill, tag: "祛疾", modeTitle: "竞冠山河", bannerAsset: "arena_banner_3"),
+            .init(stage: .wingDrill, tag: "两翼", modeTitle: "登天揽胜", bannerAsset: "arena_banner_4"),
+            .init(stage: .burstDrill, tag: "破盾", modeTitle: "皇榜夺魁", bannerAsset: "arena_banner_5"),
+            .init(stage: .sustainDrill, tag: "铁壁", modeTitle: "战神争霸", bannerAsset: "arena_banner_6"),
+            .init(stage: .stormDrill, tag: "终试", modeTitle: "雷火齐发", bannerAsset: "arena_banner_1")
+        ]
+    }
+
+    var body: some View {
+        ScrollView(showsIndicators: false) {
+            VStack(alignment: .leading, spacing: 12) {
+                // Top Player Status Bar (Matching Screenshot #4 HUD)
+                arenaTopHUD
+
+                // Hero Showcase Header + Featured Arena Card (Matching Screenshot #4 Top Section)
+                HStack(alignment: .bottom, spacing: 10) {
+                    // Left 3D Chibi Hero Showcase
+                    ZStack(alignment: .bottom) {
+                        Portrait(hero: .lvbu)
+                            .frame(width: 112, height: 132)
+                            .clipShape(.rect(cornerRadius: 12))
+                            .overlay {
+                                Image("frame_rarity_sp")
+                                    .resizable()
+                                    .interpolation(.high)
                             }
-                            Spacer()
-                            Image(systemName: "chevron.right.circle.fill")
-                                .foregroundStyle(Ink.vermilion)
-                        }
-                        .padding(.horizontal, 18)
-                        .padding(.vertical, 15)
-                        .gameCard(cleared ? .cardParchment : .cardActive)
+                            .shadow(color: Ink.vermilion.opacity(0.55), radius: 12, y: 4)
+
+                        Text("S+ 圣灵主将")
+                            .font(.system(size: 9, weight: .black))
+                            .foregroundStyle(Ink.gold)
+                            .padding(.horizontal, 7)
+                            .padding(.vertical, 2)
+                            .background { NineSliceBox(kind: .tagVermilion) }
+                            .offset(y: 6)
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityIdentifier(encounter.id.rawValue)
+                    .padding(.bottom, 4)
+
+                    VStack(alignment: .trailing, spacing: 8) {
+                        HStack(spacing: 6) {
+                            Spacer(minLength: 0)
+                            Text("演武场")
+                                .font(.system(size: 30, weight: .black, design: .serif))
+                                .foregroundStyle(
+                                    LinearGradient(colors: [Color(red: 1.0, green: 0.94, blue: 0.68), Ink.gold, Color(red: 0.92, green: 0.54, blue: 0.14)],
+                                                   startPoint: .top, endPoint: .bottom)
+                                )
+                                .shadow(color: .black.opacity(0.8), radius: 5, y: 2)
+                        }
+
+                        // Featured Arena Card ("竞技场" slot from Screenshot #4)
+                        let fCleared = store.save.clears.contains(featuredDrill.id)
+                        NavigationLink {
+                            PreparationView(store: store, stage: featuredDrill.id, present: { battle = $0 })
+                        } label: {
+                            HStack(spacing: 10) {
+                                Image("ico_battle")
+                                    .resizable().scaledToFit().frame(width: 34, height: 34)
+                                VStack(alignment: .leading, spacing: 3) {
+                                    HStack {
+                                        Text("竞技演武")
+                                            .font(.system(.subheadline, design: .serif, weight: .black))
+                                            .foregroundStyle(Ink.gold)
+                                        Spacer()
+                                        Text(fCleared ? "已通关" : "+\(featuredDrill.reward)币")
+                                            .font(.system(size: 10, weight: .bold))
+                                            .foregroundStyle(Ink.paper)
+                                            .padding(.horizontal, 6)
+                                            .padding(.vertical, 2)
+                                            .background { NineSliceBox(kind: fCleared ? .btnSecondary : .tagVermilion) }
+                                    }
+                                    Text("\(featuredDrill.name) · 护后排兵法试炼")
+                                        .font(.caption2.bold())
+                                        .foregroundStyle(Ink.paper.opacity(0.88))
+                                        .lineLimit(1)
+                                }
+                            }
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 10)
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .background { NineSliceBox(kind: .cardBoss) }
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier(featuredDrill.id.rawValue)
+                    }
+                }
+
+                // Progress Summary Strip (Matching "我的排名 / 防守战力" bar in Screenshot #4)
+                HStack(spacing: 12) {
+                    Text("演武进度：\(store.save.progress(.drills)) / \(CampaignBook.drills.count)")
+                        .font(.caption.bold().monospacedDigit())
+                        .foregroundStyle(Ink.gold)
+                    Spacer()
+                    Text("防守战力：\(store.save.teamPower)")
+                        .font(.caption.bold().monospacedDigit())
+                        .foregroundStyle(Ink.paper)
+                }
+                .padding(.horizontal, 14)
+                .padding(.vertical, 7)
+                .background { NineSliceBox(kind: .logBar) }
+
+                // 2-Column Ornate Dark-Gold Mode Grid (Matching Screenshot #4 6-card grid!)
+                LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
+                    ForEach(gridModes, id: \.stage) { mode in
+                        arenaModeCard(mode)
+                    }
                 }
             }
-            .scenePadding()
+            .padding(.horizontal, 14)
+            .padding(.top, 10)
+            .padding(.bottom, 22)
         }
-        .inkPage(backdrop: .map)
-        .navigationTitle("名将演武")
+        .inkPage(backdrop: .arenaHall)
+        .navigationTitle("演武场")
         .navigationBarTitleDisplayMode(.inline)
+        .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar(.hidden, for: .tabBar)
-        .toolbar { GameNavTitle(title: "名将演武") }
+        .toolbar {
+            GameNavTitle(title: "演武场")
+            WalletToolbar(value: store.save.coins)
+        }
+    }
+
+    private var arenaTopHUD: some View {
+        HStack(spacing: 8) {
+            Portrait(hero: store.save.equipped.compactMap { $0 }.first?.hero ?? .guanyu)
+                .frame(width: 34, height: 34)
+                .clipShape(.rect(cornerRadius: 7))
+                .overlay(RoundedRectangle(cornerRadius: 7).stroke(Ink.gold, lineWidth: 1.5))
+
+            VStack(alignment: .leading, spacing: 1) {
+                Text("超凡主公 · Lv.\(max(1, store.save.clears.count + 1))")
+                    .font(.caption2.bold())
+                    .foregroundStyle(Ink.paper)
+                HStack(spacing: 4) {
+                    Image("ico_battle").resizable().scaledToFit().frame(width: 11, height: 11)
+                    Text("战力 \(store.save.teamPower)")
+                        .font(.system(size: 10, weight: .black, design: .rounded))
+                        .foregroundStyle(Ink.gold)
+                }
+            }
+            Spacer()
+            HStack(spacing: 4) {
+                Image("ico_coin").resizable().scaledToFit().frame(width: 14, height: 14)
+                Text("千抽余 \(store.save.coins) 次")
+                    .font(.caption2.bold().monospacedDigit())
+                    .foregroundStyle(Ink.gold)
+            }
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background { NineSliceBox(kind: .tagVermilion) }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 8)
+        .background { NineSliceBox(kind: .logBar) }
+    }
+
+    private func arenaModeCard(_ mode: ArenaModeMeta) -> some View {
+        let enc = CampaignBook.encounter(mode.stage)
+        let cleared = store.save.clears.contains(mode.stage)
+        return NavigationLink {
+            PreparationView(store: store, stage: mode.stage, present: { battle = $0 })
+        } label: {
+            VStack(spacing: 0) {
+                // Top Visual Banner with Mode Title & Tag Badge
+                ZStack(alignment: .topLeading) {
+                    Image(mode.bannerAsset)
+                        .resizable()
+                        .scaledToFill()
+                        .frame(height: 82)
+                        .frame(maxWidth: .infinity)
+                        .clipped()
+
+                    LinearGradient(
+                        colors: [Color.black.opacity(0.25), .clear, Color.black.opacity(0.86)],
+                        startPoint: .top, endPoint: .bottom
+                    )
+
+                    HStack {
+                        Text(mode.tag)
+                            .font(.system(size: 9, weight: .black))
+                            .foregroundStyle(Ink.gold)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background { NineSliceBox(kind: .tagVermilion) }
+                        Spacer()
+                        if cleared {
+                            Image(systemName: "checkmark.seal.fill")
+                                .font(.caption)
+                                .foregroundStyle(Ink.jadeBright)
+                        }
+                    }
+                    .padding(6)
+
+                    VStack {
+                        Spacer()
+                        HStack {
+                            Text(mode.modeTitle)
+                                .font(.system(.subheadline, design: .serif, weight: .black))
+                                .foregroundStyle(Ink.gold)
+                                .shadow(color: .black, radius: 3, y: 1)
+                            Spacer()
+                            Text(enc.name)
+                                .font(.system(size: 10, weight: .bold))
+                                .foregroundStyle(Ink.paper)
+                        }
+                        .padding(.horizontal, 8)
+                        .padding(.bottom, 5)
+                    }
+                }
+                .clipShape(.rect(cornerRadius: 8))
+
+                // Bottom Reward & Objective Bar (padded clear of ornate boss-frame corner flourishes!)
+                HStack(spacing: 4) {
+                    Text(cleared ? "已首通" : "主要产出")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(Ink.muted)
+                    Spacer()
+                    Image("ico_coin").resizable().scaledToFit().frame(width: 13, height: 13)
+                    Text("+\(enc.reward)")
+                        .font(.caption2.bold().monospacedDigit())
+                        .foregroundStyle(Ink.gold)
+                    Image("ico_scroll").resizable().scaledToFit().frame(width: 13, height: 13)
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
+            }
+            .padding(8)
+            .background { NineSliceBox(kind: .cardBoss) }
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(mode.stage.rawValue)
     }
 }
 

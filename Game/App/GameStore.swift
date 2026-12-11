@@ -1,6 +1,13 @@
 import Foundation
 import Observation
 
+struct SummonPull: Identifiable, Equatable {
+    let id = UUID()
+    let hero: HeroID
+    let isNew: Bool
+    let bonusCoins: Int
+}
+
 @MainActor @Observable
 final class GameStore {
     private(set) var save: GameSave
@@ -453,5 +460,58 @@ final class GameStore {
             state.pending = nil
         }
         return result ? settlement : nil
+    }
+
+    /// Perform 1 or 10 offline summons spending copper coins directly (1 coin per draw, 10 coins per 10-pull).
+    @discardableResult
+    func performSummon(count: Int) -> [SummonPull] {
+        guard count > 0, save.coins >= count else { return [] }
+        let spPool = HeroID.allCases.filter { $0.rarity == .sp }
+        let aPool = HeroID.allCases.filter { $0.rarity == .a }
+        let bPool = HeroID.allCases.filter { $0.rarity == .b }
+
+        var pulls: [SummonPull] = []
+        commit { state in
+            state.coins -= count
+            state.totalSummons += count
+            var guaranteedSPlus = false
+
+            for i in 0..<count {
+                state.pityCounter += 1
+                let needPity = (state.pityCounter >= 10) || (count == 10 && i == count - 1 && !guaranteedSPlus)
+                let hero: HeroID
+                if needPity {
+                    let lockedSP = spPool.filter { !state.unlocked.contains($0) }
+                    hero = (lockedSP.randomElement() ?? spPool.randomElement()) ?? .lvbu
+                    state.pityCounter = 0
+                    guaranteedSPlus = true
+                } else {
+                    let roll = Int.random(in: 0..<100)
+                    if roll < 12 {
+                        hero = spPool.randomElement() ?? .lvbu
+                        state.pityCounter = 0
+                        guaranteedSPlus = true
+                    } else if roll < 40 {
+                        hero = aPool.randomElement() ?? .zhangliao
+                    } else {
+                        hero = bPool.randomElement() ?? .zhangfei
+                    }
+                }
+                let isNew = !state.unlocked.contains(hero)
+                state.unlocked.insert(hero)
+                let bonus = isNew ? 0 : hero.rarity.duplicateCoins
+                state.coins += bonus
+                pulls.append(SummonPull(hero: hero, isNew: isNew, bonusCoins: bonus))
+            }
+
+            // Place the highest-rarity pull first so S+ shines at the top-left of the 2-3-3-2 grid (matching Promo #5)
+            pulls.sort { lhs, rhs in
+                if lhs.hero.rarity.stars != rhs.hero.rarity.stars {
+                    return lhs.hero.rarity.stars > rhs.hero.rarity.stars
+                }
+                return lhs.isNew && !rhs.isNew
+            }
+        }
+        return pulls
     }
 }
